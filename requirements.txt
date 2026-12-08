@@ -16,3 +16,5 @@ google-cloud-storage==2.18.2
 google-crc32c==1.6.0
 google-resumable-media==2.7.2
 googleapis-common-protos==1.65.0
+cryptography>=49.0.0 # not directly required, pinned by Snyk to avoid a vulnerability
+pyasn1>=0.6.5 # not directly required, pinned by Snyk to avoid a vulnerability
