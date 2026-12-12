@@ -38,7 +38,7 @@ class S3Storage(BaseStorage):
         parquet_prefix = f"{config['file_key_prefix']}/year={window.year}/month={window.month}/day={window.day}"
 
         try:
-            if config['s3_bucket']:
+            if config.get('s3_bucket'):
                 uri = f"s3://{config['s3_bucket']}/{parquet_prefix}/{file_name}"
             else:
                 uri = f"file://{parquet_prefix}/{file_name}"
