@@ -69,8 +69,7 @@ class AzureStorage(BaseStorage):
                 data=parquet_file, blob_type=BlobType.BlockBlob)
             if response:
                 return f"{blob_client.url}"
-        # pylint: disable=W0718
-        except Exception as e:
+        except Exception as e:  # pylint: disable=W0718
             logger.error(e)
 
         return None

@@ -2,5 +2,5 @@
 -r requirements.in
 # The dependencies below are only used for development.
 freezegun==1.4.0
-pylint==3.0.3
-pytest==7.4.4
+pylint==4.2.0
+pytest==9.2.0
