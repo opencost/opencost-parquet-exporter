@@ -1,12 +1,19 @@
-# To get started with Dependabot version updates, you'll need to specify which
-# package ecosystems to update and where the package manifests are located.
-# Please see the documentation for all configuration options:
+# Dependabot keeps the base image digest in the Dockerfile and the
+# hash-locked Python requirements current. See:
 # https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
 
 version: 2
 updates:
-  - package-ecosystem: "" # See documentation for possible values
-    directory: "/" # Location of package manifests
+  # Base images in the Dockerfile, pinned by digest
+  - package-ecosystem: "docker"
+    directory: "/"
     schedule:
       interval: "weekly"
-      
+
+  # requirements.in and requirements-dev.in, and the hash-locked
+  # requirements.txt and requirements-dev.txt that pip-compile generates
+  # from them
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"

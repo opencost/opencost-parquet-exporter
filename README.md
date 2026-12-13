@@ -8,7 +8,14 @@ It supports exporting the data to S3, Azure Blob Storage, GCP Cloud Storage, and
 # Dependencies
 This script depends on boto3, pandas, numpy, python-dateutil, azure-identity, azure-storage-blob, and google-cloud-storage.
 
-The file requirements.txt has all the dependencies specified.
+The top-level dependencies are listed in `requirements.in`. `requirements.txt` pins every dependency, including transitive ones, with hashes. It is generated with [pip-tools](https://pip-tools.readthedocs.io/), using Python 3.11 like the container image:
+
+```
+$pip-compile --generate-hashes --strip-extras --no-emit-index-url --output-file=requirements.txt requirements.in
+$pip-compile --generate-hashes --strip-extras --no-emit-index-url --output-file=requirements-dev.txt requirements-dev.in
+```
+
+Dependabot updates the `.in` and `.txt` files together.
 
 # Configuration:
 The script supports the following environment variables:
@@ -53,7 +60,7 @@ The current implementation allows for authentication using service account keys 
 ```
 # 1. Create virtualenv and install dependencies
 $python3 -m venv .venv
-$pip install requirements.txt
+$.venv/bin/pip install --require-hashes -r requirements.txt
 # 2. Configuration
 ## 2.1 Set any desired variables
 $export OPENCOST_PARQUET_FILE_KEY_PREFIX="/tmp/cluster=YOUR_CLUSTER_NAME"
@@ -62,7 +69,7 @@ $export OPENCOST_PARQUET_FILE_KEY_PREFIX="/tmp/cluster=YOUR_CLUSTER_NAME"
 $kubectl -n opencost port-forward service/opencost 9003:9003
 
 # 3. Run the script to export data
-$python3 opencost_parquet_exporter.py
+$.venv/bin/python3 src/opencost_parquet_exporter.py
 # 4. Check the exported parquet files
 $ls /tmp/cluster=YOUR_CLUSTER_NAME
 ```
