@@ -69,7 +69,7 @@ $export OPENCOST_PARQUET_FILE_KEY_PREFIX="/tmp/cluster=YOUR_CLUSTER_NAME"
 $kubectl -n opencost port-forward service/opencost 9003:9003
 
 # 3. Run the script to export data
-$python3 opencost_parquet_exporter.py
+$.venv/bin/python3 src/opencost_parquet_exporter.py
 # 4. Check the exported parquet files
 $ls /tmp/cluster=YOUR_CLUSTER_NAME
 ```
