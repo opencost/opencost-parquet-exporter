@@ -1,13 +1,17 @@
-FROM python:3.11-bookworm AS builder
+# Both stages use the same slim base image, pinned by digest. Dependabot's
+# docker ecosystem keeps the digest current.
+FROM python:3.11-slim-bookworm@sha256:ef56ae98435cc40d8a27020b0b32a9941515acd5840f0fba34858bb34dd362d1 AS builder
 
-RUN apt-get update && apt-get -y upgrade && apt-get install -y cmake && apt-get -y clean && mkdir  -p /app/ && python3 -m venv /app/.venv 
-RUN rm /bin/sh && ln -s /bin/bash /bin/sh
+RUN mkdir -p /app/ && python3 -m venv /app/.venv
 COPY requirements.txt /app/
-RUN cd app && source .venv/bin/activate && pip3 install -r requirements.txt 
+# requirements.txt pins every dependency with hashes (generated from
+# requirements.in by pip-compile --generate-hashes). Only wheels are
+# installed, so the builder needs no compilers.
+RUN /app/.venv/bin/pip install --no-cache-dir --require-hashes --only-binary=:all: -r /app/requirements.txt
 
-FROM python:3.11-bookworm AS runtime-image
+FROM python:3.11-slim-bookworm@sha256:ef56ae98435cc40d8a27020b0b32a9941515acd5840f0fba34858bb34dd362d1 AS runtime-image
 ENV PYTHONUNBUFFERED=1
-RUN apt-get update && apt-get -y upgrade && apt-get -y clean
+RUN apt-get update && apt-get -y upgrade && apt-get -y clean && rm -rf /var/lib/apt/lists/*
 RUN useradd --create-home --shell /bin/sh  --uid 8000 opencost
 COPY --from=builder /app /app 
 COPY src/opencost_parquet_exporter.py /app/opencost_parquet_exporter.py
