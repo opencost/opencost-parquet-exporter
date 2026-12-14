@@ -25,13 +25,14 @@ class GCPStorage(BaseStorage):
         Returns a Google Cloud Storage client using credentials provided in the config.
 
         Parameters:
-            config (dict): Configuration dictionary that may contain 'gcp_credentials' 
-                           for service account keys and other authentication-related keys.
+            config (dict): Configuration dictionary that may carry 'gcp_credentials'
+                           with service account keys. When it is absent or empty,
+                           the client falls back to default credentials.
 
         Returns:
             storage.Client: An authenticated Google Cloud Storage client.
         """
-        if 'gcp_credentials' in config:
+        if config.get('gcp_credentials'):
             credentials_info = config['gcp_credentials']
             credentials = service_account.Credentials.from_service_account_info(
                 credentials_info)
